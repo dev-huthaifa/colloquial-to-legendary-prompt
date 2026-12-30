@@ -3,6 +3,8 @@ name: colloquial-to-legendary-prompt
 description: >-
   Translates casual, colloquial, or dialect-heavy user requests (including Gulf, Egyptian, Levantine, Maghrebi Arabic, Arabizi, and mixed tech slang) into an authoritative, context-aware, keyword-rich formal Master Prompt—and either executes it immediately or outputs it ready to copy. Use whenever a user speaks casually, uses dialect, mixes Arabic with phonetic English terms, or explicitly asks to turn a rough idea into a professional prompt.
 license: MIT
+version: 1.0.0
+author: dev-huthaifa
 ---
 
 # Colloquial-to-Legendary Prompt Architect
