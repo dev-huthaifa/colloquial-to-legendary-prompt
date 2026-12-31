@@ -1,65 +1,96 @@
-# Showcase Examples: Casual Input → Legendary Prompt
+# Showcase Examples: Intent-to-Execution Transformations (v2.0)
+
+These examples demonstrate **Intent Understanding**, **Assumption Control**, **Technical Relevance Filtering**, **Adaptive Blueprints**, and **Context Safety** across real Arabic dialects.
 
 ---
 
-## Example 1: Performance & Crash Issue (Gulf / Saudi Dialect)
+## Example 1: Networking / MikroTik QoS (Yemeni Dialect)
+
+### 🗣️ User's Casual Input
+> "اشتيك تزبط لي مايكروتك حقي فيه 180 مشترك على ستارلينك، ذلحين البنج يرتفع قوي وقت الزحمة والألعاب تقطع، بس لا تفصل النت على الناس"
+
+### 🧠 Intent & Assumption Breakdown
+- **Archetype:** Infrastructure / Networking (`Archetype 4`)
+- **Confirmed:** MikroTik router, ~180 users, Starlink WAN, gaming ping spikes during peak load, zero-downtime constraint.
+- **Inferred:** Hotspot/NAT setup; needs backup + rollback before applying rules.
+- **Unknown (Worth Noting):** RouterOS version (6.x vs 7.x) and exact peak/floor WAN speeds.
+- **Relevant Technical Focus:** `Queue Tree`, `PCQ fair queuing`, `Mangle packet marking`, `Bufferbloat control` *(zero unrelated buzzwords like Kubernetes or SQL)*.
+
+### 🏆 Generated Adaptive Prompt
+```markdown
+### 🎯 Operational Objective
+Stabilize gaming latency and prevent peak-hour packet loss for ~180 concurrent users on a Starlink-fed MikroTik router without disconnecting active sessions.
+
+### 🌐 Confirmed Environment & Constraints
+- **Platform:** MikroTik RouterOS (verify v6.x vs v7.x before choosing queue type: `default-small` vs `fq_codel`)
+- **Scale / Link:** ~180 active users over variable-bandwidth Starlink WAN
+- **Safety Constraint:** Zero service interruption during deployment; keep admin/Winbox access protected
+
+### 🛡️ Execution & Rollback Plan
+1. **Backup First:** Run `/system backup save name=pre-qos-backup` and `/export file=pre-qos-config`.
+2. **Traffic Classification & Shaping:** Separate gaming/DNS/ACK traffic from bulk downloads using Mangle rules + Queue Tree with PCQ per-user fairness, capping parent limits below Starlink saturation to eliminate bufferbloat.
+3. **Validation:** Monitor continuous ping to `1.1.1.1` and queue drop counters under load.
+4. **Instant Rollback:** Provide exact disable/restore commands if latency worsens.
+```
+
+---
+
+## Example 2: Concurrency Crash & Duplicate Orders (Gulf Dialect)
 
 ### 🗣️ User's Casual Input
 > "ياخي التطبيق عندي لما يدخلون ناس كثير يضرب كراش والطلب يتكرر مرتين، ابغاك تشوف له حل جذري وما يضيع بيانات العملاء"
 
-### 🔑 Extracted Root Keywords
-`High concurrency` · `Race condition` · `Idempotency keys` · `ACID transactions` · `Row-level locking` · `Connection pooling` · `Root Cause Analysis (RCA)`
+### 🧠 Intent & Assumption Breakdown
+- **Archetype:** Bug, Crash & Performance RCA (`Archetype 1`)
+- **Confirmed:** Crashes under high load, duplicate order creation, strict zero-data-loss requirement.
+- **Relevant Technical Focus:** `Race condition mitigation`, `Idempotency keys`, `ACID transactions & Rollback`, `Connection pooling`.
 
-### 🏆 Generated Legendary Master Prompt
+### 🏆 Generated Adaptive Prompt
 ```markdown
-### 🎯 Role & Authority
-Act as a Staff Backend & Reliability Engineer specializing in high-concurrency distributed systems and database integrity.
+### 🎯 Objective
+Diagnose and eliminate application crashes and duplicate order submissions under concurrent traffic spikes while guaranteeing zero customer data loss.
 
-### 📌 Core Objective
-Diagnose and eliminate duplicate order submissions and application crashes under concurrent traffic spikes, guaranteeing zero customer data loss.
+### 🔍 Observed Symptom & Confirmed Evidence
+- **Symptom:** Duplicate orders are created and the service crashes during concurrent traffic spikes.
+- **Scope:** Order creation endpoint, database transaction layer, and connection pool config in the current workspace.
 
-### 🔑 Root Keywords & Technical Scope
-- **Concepts:** `Race condition mitigation`, `Idempotency-Key enforcement`, `ACID database transactions`, `Row-level locking`, `Connection pool management`, `Graceful error handling`.
+### ⚖️ Assumptions & Open Unknowns
+- **Confirmed:** Duplicate records must be prevented; existing customer data must never be lost.
+- **Inferred:** Inspect actual backend framework and DB driver from repository manifests before writing code.
 
-### 🛡️ Constraints & Quality Bar
-1. Wrap all multi-step order/payment mutations in atomic database transactions with full rollback on partial failure.
-2. Enforce idempotency at the API boundary so duplicate concurrent clicks/retries never create duplicate records.
-3. Preserve all existing customer records and log structured diagnostics without leaking internal stack traces.
-
-### ⚙️ Execution Plan
-1. Inspect order creation endpoints, database connection config, and retry middleware.
-2. Identify the exact race condition and unguarded critical sections.
-3. Implement atomic locking, idempotency checks, and concurrency stress tests to verify zero duplicates under parallel load.
+### 🛡️ Fix & Verification Constraints
+1. Identify the exact race condition and crash root cause before editing.
+2. Focus strictly on: `Idempotency-Key enforcement`, `ACID database transactions with rollback`, `Row-level locking`, and `Connection pool limits`.
+3. Add a concurrent request test simulating parallel submissions of the same order to verify zero duplicates.
 ```
 
 ---
 
-## Example 2: Frontend UI Request (Egyptian / Mixed Slang)
+## Example 3: Quick Surgical Fix — Anti-Overengineering Check (Egyptian Dialect)
 
 ### 🗣️ User's Casual Input
-> "عايز صفحة تسجيل دخول وحساب جديد بالرياكت شكلها فخم ومش شبه مواقع الذكاء الاصطناعي البنفسجية، وتشتغل ع الموبايل كويس"
+> "الزرار بتاع الحفظ في صفحة البروفايل لونه مش باين في الوضع الليلي، غيره خليه واضح"
 
-### 🔑 Extracted Root Keywords
-`React` · `Anti-AI-Slop` · `Editorial typography` · `Responsive mobile-first` · `Interactive form validation` · `WCAG AA accessibility` · `Micro-interactions`
+### 🧠 Intent & Assumption Breakdown
+- **Archetype:** Quick / Surgical Task (`Archetype 5`)
+- **Relevant Technical Focus:** `WCAG AA contrast` *(no bloated 5-section enterprise prompt!)*.
 
-### 🏆 Generated Legendary Master Prompt
+### 🏆 Generated Compact Prompt
 ```markdown
-### 🎯 Role & Authority
-Act as a Senior Design Engineer and Frontend Architect crafting distinctive, production-grade React interfaces.
-
-### 📌 Core Objective
-Build a responsive, fully interactive Sign-In and Sign-Up experience in React with a bespoke visual identity that avoids generic AI templates.
-
-### 🔑 Root Keywords & Technical Scope
-- **Concepts:** `Anti-AI-Slop aesthetic`, `Deliberate typography & 4-token palette`, `Mobile-first responsive layout`, `Client-side validation`, `Accessible focus & ARIA states`.
-
-### 🛡️ Constraints & Quality Bar
-1. Avoid cliché purple/indigo gradients, generic card shadows, and placeholder `onClick` handlers.
-2. Wire full interactive state: tab/mode switching (Sign In / Sign Up), inline field validation, password visibility toggle, loading lock on submit, and clear actionable error states.
-3. Ensure WCAG AA contrast, keyboard navigation, and seamless RTL/LTR support if Arabic text is used.
-
-### ⚙️ Execution Plan
-1. Define a compact 4-hex color system, typography pairing, and layout structure before coding.
-2. Build the modular React components with clean state management and subtle feedback transitions.
-3. Audit responsiveness across mobile and desktop viewports.
+**Task:** Fix the Save button's text/background contrast in Dark Mode on the Profile page so it meets WCAG AA readability.
+**Target:** Profile page Save button styles (locate exact component in repo).
+**Constraints:** Change only the dark-mode button color tokens; do not refactor unrelated styles; verify contrast in both light and dark themes.
 ```
+
+---
+
+## Example 4: Ambiguous Request — Clarity Gate in Action
+
+### 🗣️ User's Casual Input
+> "ظبط لي المشروع عشان فيه مشاكل"
+
+### 🧠 Decision
+- **Unknown (Blocker):** Zero actionable target—unclear whether the issue is a bug, UI polish, performance, or deployment.
+- **Action:** Do **NOT** invent a fake prompt. Pause and ask 2 quick Arabic questions:
+  1. المشكلة الحالية في **أخطاء/كراش بالكود**، أم **بطء الأداء**، أم **شكل الواجهة**؟
+  2. هل في **صفحة معينة أو رسالة خطأ** ظهرت لك تقدر ترسلها؟
