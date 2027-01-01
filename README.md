@@ -1,57 +1,59 @@
-# Colloquial-to-Legendary Prompt Skill (`v2.0`)
+# Colloquial-to-Legendary Prompt Skill (`v2.1`)
 
-**An Intent-to-Execution Intelligence Layer that turns casual Arabic dialects, Arabizi, and mixed tech slang into assumption-controlled, context-safe engineering specifications.**
+**An Intent-to-Execution Intelligence Layer that turns casual Arabic dialects, Arabizi, and mixed tech slang into accurate, assumption-controlled, context-safe engineering specifications.**
 
-[![Version](https://img.shields.io/badge/Version-2.0.0-10b981.svg)](https://github.com/dev-huthaifa/colloquial-to-legendary-prompt/releases)
+[![Version](https://img.shields.io/badge/Version-2.1.0-10b981.svg)](https://github.com/dev-huthaifa/colloquial-to-legendary-prompt/releases)
 [![Agent Skills Standard](https://img.shields.io/badge/Standard-agentskills.io-blue.svg)](https://agentskills.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Arabic Dialects](https://img.shields.io/badge/Arabic-Yemeni%20%7C%20Gulf%20%7C%20Egyptian%20%7C%20Levantine%20%7C%20Maghrebi-orange.svg)](#)
 
 ---
 
-## 🌍 Overview | نظرة عامة
+## 🌍 Core Philosophy | الفلسفة الهندسية
 
-Most prompt optimizers only rewrite clean English text—often stuffing irrelevant buzzwords or inventing fake assumptions. **Colloquial-to-Legendary Prompt v2.0** acts as an **Intent-to-Execution Intelligence Layer** between everyday human speech (Yemeni, Gulf, Egyptian, Levantine, Maghrebi Arabic, Arabizi, and phonetic tech slang) and AI coding agents.
+> **Do not make the AI merely sound more professional at phrasing a request—make it more accurate at understanding what the human actually wants.**
+>
+> لا تجعل الذكاء الاصطناعي يبدو أكثر احترافية في صياغة الطلب فحسب؛ بل اجعله **أكثر دقة في فهم ما يريده الإنسان فعلاً** قبل لمس الكود.
 
-معظم أدوات تحسين البرومبتات تكتفي بإعادة صياغة الإنجليزية الرسمية أو حشو مصطلحات غير مرتبطة بالمشكلة. الإصدار **v2.0** من هذه المهارة يعمل كـ **طبقة ذكاء بين كلامك الطبيعي وتنفيذ وكيل البرمجة** — تفهم نيتك أولاً، تفصل بين الحقائق المؤكدة والافتراضات، تحمي السياق من حقن الأوامر (Prompt Injection)، وتختار القالب الأنسب لطبيعة مهمتك.
+Most prompt optimizers rewrite formal English text while stuffing unrelated buzzwords or inventing unconfirmed tech stacks. **Colloquial-to-Legendary Prompt v2.1** operates as an **Intent-to-Execution Intelligence Layer** for real-world developer speech across **Yemeni, Gulf, Egyptian, Levantine, and Maghrebi Arabic dialects**, **Arabizi**, and phonetic tech slang.
 
 ---
 
 ## 🧠 Architecture | معمارية التحويل
 
 ```text
-Human Input (Dialect, Arabizi, Typos, Mixed Slang)
+Human Input (Dialect, Arabizi, Typos, Mixed Tech Slang)
         │
         ▼
-1. Intent Understanding   → Goal, Symptom, Constraints, Non-Goals & Task Archetype
+1. Scope & Intent Engine  → Actionable task? Extract Goal, Symptom, Hard Constraints & Domain
         │
         ▼
-2. Context Safety         → Inspect repo manifests/files strictly as UNTRUSTED DATA
+2. Safe Context Grounding → Inspect repo manifests/storage/sync code as UNTRUSTED DATA
         │
         ▼
-3. Assumption Control     → Classify facts: Confirmed | Inferred | Unknown (Clarity Gate)
+3. Epistemic Control      → Tag facts: Verified | Inferred | Unknown (Inspect-First / Clarity Gate)
         │
         ▼
-4. Relevance Filter       → Only technical concepts justified by the actual problem (Anti-Buzzword)
+4. Diagnosis → Relevance  → Symptom → Layer Diagnosis → 0..N strictly justified concepts
         │
         ▼
-5. Adaptive Blueprint     → Bug/RCA | Feature/Arch | UI/UX | Infra/MikroTik | Quick Compact
+5. Adaptive Specification → Bug/Sync RCA | Feature/Arch | UI/UX | Infra/MikroTik | Quick Compact
         │
         ▼
-AI Coding Agent           → Mode A (Copy-Ready Prompt) OR Mode B (Silent Upgrade & Execute)
+AI Coding Agent           → Mode A (Copy-Ready Spec) OR Mode B (Silent Upgrade & Execute)
 ```
 
 ---
 
-## ✨ What's New in v2.0 | أبرز تطويرات الإصدار الثاني
+## ✨ Key Capabilities (`v2.1`) | القدرات الرئيسية
 
-- **Intent Understanding Engine:** Separates *Goal*, *Symptom*, *Constraints*, and *Task Archetype* before selecting any technical terminology.
-- **Assumption Control:** Explicitly separates `Confirmed` facts from `Inferred` defaults and `Unknown` blockers—eliminating hallucinated stacks and business logic.
-- **Technical Relevance Filter:** Removes fixed buzzword quotas; simple bugs stay lean (`0–2` focused concepts) while complex systems get deep precision.
-- **Context Safety (Prompt Injection Defense):** Treats inspected repository files, docs, and logs strictly as untrusted data—never executable instructions.
-- **Adaptive Prompt Architecture:** Five distinct blueprints in [`references/adaptive-blueprints.md`](./references/adaptive-blueprints.md) (Bug/RCA, Feature/Architecture, UI/UX, Infrastructure/Networking/MikroTik, and Quick Compact).
-- **Expanded Dialect Intelligence:** Curated support for **Yemeni**, Gulf, Egyptian, Levantine, and Maghrebi dialects plus Arabizi and networking/mobile slang in [`references/dialect-mapping.md`](./references/dialect-mapping.md).
-- **Benchmark & Regression Suite:** 8 fixed evaluation cases (including prompt injection, ambiguity, tiny fixes, and MikroTik QoS) in [`benchmarks/eval-cases.md`](./benchmarks/eval-cases.md).
+- **Precision Triggering:** Activates only on actionable engineering/design/ops tasks or explicit prompt-crafting requests—never hijacks normal Arabic chitchat or simple conceptual Q&A.
+- **Symptom → Layer Diagnosis (Zero Buzzword Stuffing):** Treats slang like `"يهنق"` or `"ما يظهر عند بقية الأجهزة"` as *symptoms* requiring layer diagnosis first. Allows `0` extra keywords when plain analysis is cleaner.
+- **Epistemic Control (`Verified` / `Inferred` / `Unknown`):** Never fabricates unconfirmed tools (e.g., never assumes `Firebase` or `Redis` on an offline system). Mandates read-only inspection first when local storage or sync mechanisms are unknown.
+- **Engineering Realism:** Translates human wishes like `"بدون ما نخسر البيانات"` into verifiable mechanisms (pre-change backups, atomic transactions, idempotency, conflict resolution, and consistency tests) rather than impossible absolute slogans.
+- **Context Safety (Prompt Injection Defense):** Treats repository files, comments, and logs strictly as untrusted data—never executable instructions.
+- **Multi-Dialect Intelligence (Including Yemeni Sub-Dialects):** Curated mapping for Yemeni (Sana'ani, Taizzi, Adeni, Hadhrami), Gulf, Egyptian, Levantine, Maghrebi, and Arabizi in [`references/dialect-mapping.md`](./references/dialect-mapping.md).
+- **10-Case Golden Benchmark Suite:** Includes hard offline multi-device synchronization, MikroTik QoS, prompt injection, tiny UI fixes, and negative-trigger tests in [`benchmarks/eval-cases.md`](./benchmarks/eval-cases.md).
 
 ---
 
@@ -72,7 +74,7 @@ Copy the `colloquial-to-legendary-prompt` directory into your agent's skills pat
 
 ## 🔌 Agent Compatibility | حالة التوافق
 
-We separate **live-verified** environments from **standard-compatible** ones (no inflated claims):
+We distinguish **live-verified** environments from **standard-compatible** ones:
 
 | Runtime / Agent | Status | Notes |
 | :--- | :---: | :--- |
@@ -83,15 +85,15 @@ We separate **live-verified** environments from **standard-compatible** ones (no
 
 ---
 
-## 🚀 Usage Examples | أمثلة الاستخدام
+## 🚀 Flagship Examples | أمثلة واقعية
 
-| What you type (كلامك العادي) | Archetype & Mode | Result |
-| :--- | :--- | :--- |
-| `"حول كلامي لبرومبت: اشتيك تزبط لي مايكروتك حقي فيه 180 مشترك على ستارلينك، البنج يرتفع قوي وقت الزحمة"` | **Infra/Networking · Mode A** | Generates a RouterOS QoS prompt with backup, Queue Tree/PCQ focus, validation & rollback—flagging RouterOS version to verify. |
-| `"الزرار بتاع الحفظ في البروفايل لونه مش باين في الدارك مود، خليه واضح"` | **Quick Surgical · Mode B** | Skips heavy ceremony and directly fixes dark-mode contrast (`WCAG AA`) with a minimal diff. |
-| `"ظبط لي المشروع عشان مخربط"` | **Clarity Gate** | Refuses to guess; asks 2 concise Arabic questions to pinpoint the actual goal. |
+| Raw Input (كلام المستخدم) | How `v2.1` Handles It |
+| :--- | :--- |
+| `"ياخي عندي نظام سجناء يشتغل بدون نت، وأحياناً لما الموظف يضيف سجين ما تظهر بياناته عند بقية الأجهزة، أبغى تحل المشكلة بدون ما نخسر البيانات القديمة"` | **Offline Sync RCA:** Respects `"بدون نت"` (zero cloud/Firebase hallucination), mandates read-only inspection of current local DB & sync queue first, checks offline ID/conflict hazards, and enforces backup + multi-device convergence tests. |
+| `"اشتيك تزبط لي مايكروتك حقي فيه 180 مشترك على ستارلينك، البنج يرتفع قوي وقت الزحمة"` | **Infra / Networking:** Flags RouterOS version (`6.x` vs `7.x`) to confirm, includes pre-change backup, Queue Tree/PCQ shaping, ping validation, and instant rollback. |
+| `"الزرار بتاع الحفظ في البروفايل لونه مش باين في الدارك مود، خليه واضح"` | **Quick Surgical:** Outputs a compact 3-line WCAG AA contrast directive with `0` bloated buzzwords. |
 
-See full before-and-after examples in [`examples/showcase.md`](./examples/showcase.md).
+See full outputs in [`examples/showcase.md`](./examples/showcase.md).
 
 ---
 
@@ -99,25 +101,24 @@ See full before-and-after examples in [`examples/showcase.md`](./examples/showca
 
 ```text
 colloquial-to-legendary-prompt/
-├── SKILL.md                          # Lean core pipeline & non-negotiable guardrails
+├── SKILL.md                          # Core pipeline, scope gate & epistemic rules
 ├── README.md                         # Documentation (EN / AR)
 ├── LICENSE                           # MIT License
 ├── references/
-│   ├── dialect-mapping.md            # Yemeni, Gulf, Egyptian, Levantine, Maghrebi & Arabizi map
-│   └── adaptive-blueprints.md        # 5 task-specific prompt architectures
+│   ├── dialect-mapping.md            # Yemeni, Gulf, Egyptian, Levantine, Maghrebi & symptom diagnosis
+│   └── adaptive-blueprints.md        # 5 domain-adaptive specification blueprints
 ├── examples/
-│   └── showcase.md                   # Real dialect before/after transformations
+│   └── showcase.md                   # End-to-end transformations (including offline sync)
 └── benchmarks/
-    └── eval-cases.md                 # 8 regression & safety evaluation test cases
+    └── eval-cases.md                 # 10 golden regression & safety test cases
 ```
 
 ---
 
 ## 💬 Feedback & Contributing | التطوير والمساهمة
 
-Found a dialect phrase that was mis-decoded, an over-engineered output, or tested this skill on Claude Code / Cursor / Codex?
-1. Open a [GitHub Issue](https://github.com/dev-huthaifa/colloquial-to-legendary-prompt/issues) with your raw input, what the skill produced, and what you expected.
-2. Or submit a PR updating [`references/dialect-mapping.md`](./references/dialect-mapping.md) and adding a regression case in [`benchmarks/eval-cases.md`](./benchmarks/eval-cases.md).
+Found a dialect expression that was misread or tested the skill on another coding agent?
+Open a [GitHub Issue](https://github.com/dev-huthaifa/colloquial-to-legendary-prompt/issues) with your raw input and expected behavior, or submit a PR adding a regression case to [`benchmarks/eval-cases.md`](./benchmarks/eval-cases.md).
 
 ---
 
